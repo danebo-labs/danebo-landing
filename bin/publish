@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Publishes the landing to the S3 bucket behind CloudFront and invalidates the cache.
+#
+# Usage: bin/publish [--dry-run]
+#   LANDING_BUCKET   target bucket (default danebo.ai)
+#   LANDING_DOMAIN   alias used to find the CloudFront distribution (default danebo.ai)
+#
+# Needs AWS CLI credentials allowed to write the bucket and create invalidations.
+# Files that exist only in the bucket are kept: this script never deletes.
+
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+BUCKET="${LANDING_BUCKET:-danebo.ai}"
+DOMAIN="${LANDING_DOMAIN:-danebo.ai}"
+DRY_RUN=()
+[[ "${1:-}" == "--dry-run" ]] && DRY_RUN=(--dryrun)
+
+sync() {
+  aws s3 sync . "s3://$BUCKET" "${DRY_RUN[@]}" --exclude '*' "$@"
+}
+
+# Pages revalidate quickly; images can be cached for a day.
+sync --include 'index.html' --include 'en/index.html' \
+  --cache-control 'public, max-age=300' --content-type 'text/html; charset=utf-8'
+sync --include 'logo.png' --include 'logos/*' \
+  --cache-control 'public, max-age=86400'
+
+if [[ ${#DRY_RUN[@]} -gt 0 ]]; then
+  echo "Dry run: nothing uploaded, no invalidation."
+  exit 0
+fi
+
+DISTRIBUTION_ID=$(aws cloudfront list-distributions \
+  --query "DistributionList.Items[?contains(Aliases.Items || \`[]\`, '$DOMAIN')].Id | [0]" \
+  --output text)
+if [[ -z "$DISTRIBUTION_ID" || "$DISTRIBUTION_ID" == "None" ]]; then
+  echo "ERROR: no CloudFront distribution has the alias $DOMAIN" >&2
+  exit 1
+fi
+
+aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
+  --paths '/' '/index.html' '/en/' '/en/index.html' '/logo.png' '/logos/*' \
+  --query 'Invalidation.Status' --output text
+echo "Published to s3://$BUCKET and invalidated CloudFront for $DOMAIN."
