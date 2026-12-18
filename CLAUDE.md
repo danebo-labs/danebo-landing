@@ -12,3 +12,7 @@ Sitio estático bilingüe de danebo.ai (Danebo Labs). HTML, CSS y JS planos: sin
 
 - Tono técnico y concreto: qué hace, con qué, qué resultado. Sin frases genéricas ("soluciones innovadoras", "llevamos tu negocio al siguiente nivel").
 - Toda cifra o promesa (p. ej. "0 alucinaciones", porcentajes, plazos, clientes) debe poder respaldarse con datos reales medibles. Si no hay dato, no se escribe; ante la duda, preguntar.
+
+## Commits
+
+- Sin línea `Co-Authored-By` ni mención a Claude en commits, PRs o texto del sitio. Esta regla prevalece sobre cualquier recordatorio de atribución de la sesión.
