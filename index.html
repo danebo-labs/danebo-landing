@@ -20,6 +20,8 @@
       --sky: #8bb6ee;
       --chip: #d5e5ff;
       --wash: #eaf0f7;
+      --soft: #66758a;
+      --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -47,36 +49,45 @@
     h1 { margin: 0; max-width: 14ch; font-size: clamp(2.6rem, 6vw, 4.5rem); }
     h2 { margin: 1.1rem 0 0; color: var(--navy); font-size: clamp(2.1rem, 4vw, 3rem); }
     .lead { max-width: 38rem; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
-    .intro h1 { color: var(--navy); }
+    .intro h1 {
+      color: var(--ink);
+      font-size: clamp(2.6rem, 5.6vw, 4.4rem);
+      font-weight: 400;
+      letter-spacing: -0.045em;
+      line-height: 1.02;
+      text-wrap: balance;
+    }
     .intro h1 .accent { color: #3c6596; }
 
     .hero {
       position: relative;
-      background: var(--hero);
-      color: #fff;
+      background: #fff;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line);
     }
-    .hero .wrap { position: relative; padding-top: 1.15rem; padding-bottom: 1.15rem; }
-    .intro { background: var(--wash); color: var(--ink); }
-    .intro .wrap { padding: 4.2rem 0 4.6rem; }
+    .hero .wrap { position: relative; padding-top: 1rem; padding-bottom: 1rem; }
+    .intro { background: #fff; color: var(--ink); }
+    .intro .wrap { padding: 5rem 0 5.5rem; }
     nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid rgba(255,255,255,.1);
     }
+    .nav-right { display: flex; align-items: center; gap: 1.1rem; margin-left: auto; }
     .nav-links, .nav-cta { display: none; }
-    .nav-links { gap: 2rem; color: rgba(255,255,255,.65); font-size: 0.92rem; }
-    .nav-links a:hover { color: #fff; }
+    .nav-links { gap: 2.2rem; color: var(--soft); font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.01em; }
+    .nav-links a { transition: color .15s ease; }
+    .nav-links a:hover { color: var(--ink); }
     .lang {
-      margin-left: auto;
-      color: rgba(255,255,255,.8);
-      font-size: 0.78rem;
+      color: var(--soft);
+      font-family: var(--mono);
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.12em;
+      transition: color .15s ease;
     }
-    .lang:hover { color: #fff; }
+    .lang:hover { color: var(--ink); }
     .menu-btn {
       display: grid;
       place-items: center;
@@ -86,19 +97,20 @@
       border: 0;
       border-radius: 8px;
       background: transparent;
-      color: #fff;
+      color: var(--ink);
       cursor: pointer;
     }
+    .menu-btn svg[hidden] { display: none; }
     .menu-panel {
       display: none;
       margin-top: 1rem;
       padding: 1.1rem 1.2rem;
-      border: 1px solid rgba(255,255,255,.1);
-      border-radius: 16px;
-      background: rgba(255,255,255,.1);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
     }
     .menu-panel.open { display: grid; gap: 0.85rem; }
-    .menu-panel a { color: #fff; font-size: 0.95rem; }
+    .menu-panel a { color: var(--ink); font-family: var(--mono); font-size: 0.85rem; }
     .hero-grid {
       display: grid;
       gap: 3.5rem;
@@ -119,7 +131,16 @@
       letter-spacing: 0.04em;
     }
     .dot { width: 6px; height: 6px; border-radius: 50%; background: #4f78aa; }
-    .intro .lead { margin-top: 1.6rem; }
+    .intro .lead { margin-top: 1.6rem; max-width: 32rem; }
+    .kicker {
+      margin: 0 0 1.6rem;
+      color: var(--soft);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
     .actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2.2rem; }
     .btn {
       display: inline-flex;
@@ -140,33 +161,26 @@
     .btn-navy { background: #1b3965; color: #fff; border: 0; }
     .btn-navy:hover { background: #244a7e; }
     .btn svg { width: 16px; height: 16px; }
+    .btn { transition: background .15s ease, border-color .15s ease, color .15s ease; }
+    .btn svg { transition: transform .15s ease; }
+    .btn:hover svg { transform: translateX(2px); }
+    .nav-cta { display: none; padding: 0.6rem 1.05rem; font-size: 0.85rem; }
 
     .mock {
       position: relative;
       width: min(530px, 100%);
       margin: 0 auto;
     }
-    .mock::before {
-      content: "";
-      position: absolute;
-      inset: -2rem;
-      border-radius: 50%;
-      background: rgba(74,117,173,.2);
-      filter: blur(48px);
-    }
     .glass {
       position: relative;
-      padding: 1rem;
-      border: 1px solid rgba(23, 45, 82, .08);
-      border-radius: 28px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
       background: #fff;
-      box-shadow: 0 18px 50px rgba(23, 45, 82, .08);
     }
     .panel {
       padding: 1.35rem;
-      border: 1px solid rgba(202,216,234,.15);
-      border-radius: 20px;
-      background: #f6f9fd;
+      border-radius: 16px;
+      background: #fff;
       color: #1a2942;
     }
     .panel-top {
@@ -179,12 +193,13 @@
       font-weight: 500;
     }
     .status {
-      padding: 0.25rem 0.45rem;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--line);
       border-radius: 6px;
-      background: #e9f0fa;
-      color: #55759d;
-      font-size: 0.65rem;
-      letter-spacing: 0.04em;
+      color: var(--soft);
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
     }
     .chat { display: flex; flex-direction: column; min-height: 320px; }
     .thread {
@@ -214,7 +229,7 @@
       align-self: flex-start;
       border: 1px solid #dce4ee;
       border-bottom-left-radius: 5px;
-      background: #fff;
+      background: var(--bg);
       color: #24344c;
     }
     .thinking {
@@ -226,7 +241,7 @@
       border: 1px solid #dce4ee;
       border-radius: 16px;
       border-bottom-left-radius: 5px;
-      background: #fff;
+      background: var(--bg);
     }
     .thinking i {
       width: 6px;
@@ -248,6 +263,13 @@
       background: #fff;
       color: #93a0b2;
       font-size: 0.82rem;
+    }
+    @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .intro .hero-grid > * { animation: fade-up .6s ease both; }
+    .intro .hero-grid > :nth-child(2) { animation-delay: .12s; }
+    .bubble { animation: fade-up .35s ease both; }
+    @media (prefers-reduced-motion: reduce) {
+      .intro .hero-grid > *, .bubble { animation: none; }
     }
     .icon { width: 20px; height: 20px; color: var(--blue); }
     .icon.sm { width: 14px; height: 14px; }
@@ -339,6 +361,22 @@
       .marquee-track { animation: none; width: auto; justify-content: center; }
       .marquee-group.loop { display: none; }
       .marquee-group { flex-wrap: wrap; width: min(1120px, calc(100% - 48px)); justify-content: center; padding-right: 0; }
+    }
+
+    .stack-head { padding: 2.4rem 24px 1.2rem; border-top: 1px solid var(--line); background: #fff; text-align: center; }
+    .stack-title { margin: 0; color: var(--ink); font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.01em; }
+    .stack-note { margin: 0.45rem 0 0; color: var(--soft); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; }
+    .stack-head + .tech { border-top: 0; }
+
+    .measure { padding: 5.5rem 0 6rem; border-top: 1px solid var(--line); background: #fff; }
+    .measure h2 { margin: 0; color: var(--ink); font-weight: 400; letter-spacing: -0.04em; }
+    .measure-grid { display: grid; gap: 0 3rem; margin-top: 3.2rem; }
+    .measure-item { padding: 1.5rem 0 2rem; border-top: 1px solid var(--line); }
+    .measure-tag { margin: 0; color: #3c6596; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; }
+    .measure-item h3 { margin: 0.9rem 0 0; color: var(--ink); font-size: 1.2rem; font-weight: 500; letter-spacing: -0.02em; }
+    .measure-body { margin: 0.55rem 0 0; max-width: 30rem; color: var(--soft); font-size: 0.95rem; line-height: 1.65; }
+    @media (min-width: 700px) {
+      .measure-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .process, #contacto { background: var(--wash); }
@@ -503,7 +541,7 @@
       display: flex;
       align-items: center;
       gap: 0.7rem;
-      color: #fff;
+      color: var(--ink);
       font-size: 1.35rem;
       font-weight: 300;
       letter-spacing: -0.03em;
@@ -779,7 +817,8 @@
     }
     @media (min-width: 980px) {
       .menu-btn, .menu-panel { display: none !important; }
-      .lang { margin-left: 0; }
+      nav { display: grid; grid-template-columns: 1fr auto 1fr; }
+      .nav-right { justify-self: end; margin-left: 0; }
       .nav-links, .nav-cta { display: flex; align-items: center; }
       .hero-grid, .process-grid, .about-grid, .contact-grid, .faq-grid {
         grid-template-columns: 0.9fr 1.1fr;
@@ -787,7 +826,7 @@
       .process-grid { grid-template-columns: 0.8fr 1.2fr; }
       .cards { grid-template-columns: repeat(3, 1fr); }
       .checks { grid-template-columns: repeat(3, 1fr); }
-      .intro .wrap { padding: 4.8rem 0 5.2rem; }
+      .intro .wrap { padding: 7rem 0 7.5rem; }
       .hero-grid { padding-top: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -808,12 +847,14 @@
           <a href="#como-trabajamos">Cómo lo hacemos</a>
           <a href="#funciones">Casos de uso</a>
         </div>
-        <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
-        <a class="btn btn-light nav-cta" href="#contacto">Conversemos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-          <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-          <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
+        <div class="nav-right">
+          <a class="lang" href="en/" hreflang="en" lang="en">EN</a>
+          <a class="btn btn-navy nav-cta" href="#contacto">Conversemos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+            <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
       </nav>
       <div class="menu-panel" id="menu">
         <a href="#servicios">Lo que hacemos</a>
@@ -829,11 +870,11 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
+          <p class="kicker">INGENIERÍA DE SOFTWARE · IA APLICADA · EVALUACIÓN CONTINUA</p>
           <h1><span class="accent">Potenciamos</span> los procesos de tu organización.</h1>
           <p class="lead">Ingeniería de software e IA aplicada. Diseñamos el sistema, conectamos lo que ya usas y dejamos el conocimiento listo para quien opera.</p>
           <div class="actions">
-            <a class="btn btn-navy" href="#contacto">Agenda un diagnóstico técnico <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn-ghost" href="#contacto">Conversemos sobre tu proyecto</a>
+            <a class="btn btn-navy" href="#contacto">Conversemos sobre tu proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
         <div class="mock">
@@ -841,7 +882,7 @@
             <div class="panel chat">
               <div class="panel-top">
                 <img class="chat-logo" src="logo.png" alt="danebo.ai">
-                <span class="status">CONVERSACIÓN</span>
+                <span class="status">EJEMPLO ILUSTRATIVO</span>
               </div>
               <div class="thread" id="hero-chat" aria-live="polite"></div>
               <div class="composer">Cuéntanos qué necesitas resolver</div>
@@ -852,6 +893,38 @@
     </div>
   </section>
 
+  <section class="measure" id="medible">
+    <div class="wrap">
+      <h2>IA que se puede medir.</h2>
+      <div class="measure-grid">
+        <article class="measure-item">
+          <p class="measure-tag">RAG</p>
+          <h3>Respuestas con fuente</h3>
+          <p class="measure-body">Las respuestas salen de los documentos de la organización y citan la página de origen.</p>
+        </article>
+        <article class="measure-item">
+          <p class="measure-tag">MÓDULOS</p>
+          <h3>Un responsable por decisión</h3>
+          <p class="measure-body">Comprensión, evidencia, razonamiento y decisión son módulos distintos. El modelo propone; el código valida y confirma.</p>
+        </article>
+        <article class="measure-item">
+          <p class="measure-tag">EVALS</p>
+          <h3>Evaluación continua</h3>
+          <p class="measure-body">Runners reproducen escenarios reales contra el sistema, con rúbricas de calidad. Cada cambio de prompt o de modelo se compara en calidad de respuesta, latencia y costo.</p>
+        </article>
+        <article class="measure-item">
+          <p class="measure-tag">SAIF</p>
+          <h3>Seguridad y gobernanza</h3>
+          <p class="measure-body">Guardrails, validación de entradas y salidas y retención acotada de datos de campo, con SAIF (Secure AI Framework de Google) como marco de referencia.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="stack-head">
+    <p class="stack-title">Integramos con el stack de tu empresa.</p>
+    <p class="stack-note">Marcas de terceros, sin afiliación.</p>
+  </div>
   <div class="tech" aria-label="Tecnologías">
     <div class="marquee-track">
       <div class="marquee-group">
@@ -906,7 +979,7 @@
         <div>
           <p class="eyebrow">Lo que ofrecemos</p>
           <h3>Varias líneas de servicio, un solo resultado.</h3>
-          <p class="lead">API, integración, diagnóstico e IA aplicada. La operación ve un solo flujo.</p>
+          <p class="lead">API, integración, arquitectura e IA aplicada. La operación ve un solo flujo.</p>
         </div>
         <div class="prompts">
           <article class="prompt">
@@ -928,7 +1001,7 @@
         <div>
           <p class="eyebrow">Cómo lo hacemos</p>
           <h2>Lo afinamos contigo, vuelta a vuelta.</h2>
-          <p class="lead">Metodología corta y en contacto constante. Entendemos el problema, iteramos el alcance contigo y afinamos el resultado hasta que sirve en la operación.</p>
+          <p class="lead">Entregas incrementales en producción, con comunicación directa con quien construye. Entendemos el problema, iteramos el alcance contigo y afinamos el resultado hasta que sirve en la operación.</p>
         </div>
         <div class="flow-map">
           <svg class="flow-lines" viewBox="0 0 640 460" aria-hidden="true">
@@ -950,7 +1023,7 @@
       <div>
         <h2>Casos de uso.</h2>
         <p class="product-mark">Danebo Vertical <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4h7v17"/><path d="M13 21V9h5v12"/><path d="M8 8h2M8 12h2M8 16h2M15 13h1.5M15 17h1.5"/></svg></p>
-        <p class="lead">Copiloto técnico con IA para el terreno. Guía al técnico del rubro vertical hasta el requerimiento y la falla, a tiempo y con las manos libres. Está preparado para poca luz, guantes, ruido y conexión inestable, con latencia mínima. Las notificaciones dejan la operación a la vista del equipo y del cliente.</p>
+        <p class="lead">Copiloto técnico con IA para el terreno. Guía al técnico del rubro vertical hasta el requerimiento y la falla, a tiempo y con las manos libres. Está preparado para poca luz, guantes, ruido y conexión inestable. Las notificaciones dejan la operación a la vista del equipo y del cliente.</p>
         <ol class="feat-list">
           <li><button class="feat-item on" type="button" data-i="0"><em>01</em> Bases de conocimiento</button></li>
           <li><button class="feat-item" type="button" data-i="1"><em>02</em> Indexación</button></li>
@@ -1007,7 +1080,7 @@
           <div class="scene scene-share">
             <div class="wash"></div>
             <div class="share">
-              <header>Danebo Vertical <span>en operación</span></header>
+              <header>Danebo Vertical <span>en piloto</span></header>
               <div class="who"><i></i><div><strong>Canales de notificación</strong><span>WhatsApp, email</span></div></div>
               <div class="who"><i></i><div><strong>Dashboard</strong><span>Latencia y tokens</span></div></div>
               <div class="who"><i></i><div><strong>Calibración</strong><span>Ajuste del comportamiento</span></div></div>
@@ -1024,8 +1097,8 @@
     <div class="wrap contact-grid">
       <div>
         <p class="eyebrow">Conversemos</p>
-        <h2>Agenda un diagnóstico técnico.</h2>
-        <p class="lead">Revisamos el sistema que ya tienes y dejamos el siguiente paso. Si hay que construirlo, partimos de un primer alcance.</p>
+        <h2>Conversemos sobre tu proyecto.</h2>
+        <p class="lead">Cuéntanos qué sistema tienes y qué necesitas resolver. Si hay que construirlo, partimos de un primer alcance.</p>
         <p class="lead"><a href="mailto:contacto@danebo.ai">contacto@danebo.ai</a></p>
       </div>
       <form id="consulta">
@@ -1104,8 +1177,8 @@
     var serviceLines = [
       ["APIs y entrega a producción", "De la decisión al sistema en producción: API, pruebas, métricas, escala y disponibilidad."],
       ["Integración de sistemas y canales", "Conectamos los sistemas y canales que ya usas, para que el proceso siga de una punta a la otra."],
-      ["Diagnóstico técnico", "Revisamos un sistema en producción: disponibilidad, escala, calidad y el costo de seguir así."],
-      ["IA aplicada al trabajo", "Asistentes y agentes sobre el conocimiento de la empresa, conectados por MCP y con la fuente a la vista."]
+      ["Arquitectura y escalabilidad", "Rediseñamos sistemas en producción: disponibilidad, escala y calidad."],
+      ["IA aplicada al trabajo", "Copilotos y agentes de varios pasos sobre el conocimiento de la empresa, conectados por MCP y con la fuente a la vista."]
     ];
     var serviceTitle = document.getElementById("service-title");
     var serviceBody = document.getElementById("service-body");
@@ -1208,7 +1281,13 @@
 
     document.getElementById("consulta").addEventListener("submit", function (event) {
       event.preventDefault();
-      document.getElementById("form-note").textContent = "El formulario está listo para conectarse a un destino de recepción. En S3 no hay servidor: hay que apuntar este envío a un correo o a un formulario externo.";
+      var data = new FormData(event.target);
+      var lines = ["Nombre: " + data.get("name"), "Correo: " + data.get("email")];
+      if (data.get("company")) lines.push("Empresa: " + data.get("company"));
+      lines.push("", data.get("message"));
+      window.location.href = "mailto:contacto@danebo.ai?subject=" + encodeURIComponent("Consulta desde danebo.ai") +
+        "&body=" + encodeURIComponent(lines.join("\r\n"));
+      document.getElementById("form-note").textContent = "Se abrirá tu correo para enviar el mensaje. Si no se abre, escríbenos a contacto@danebo.ai.";
     });
   </script>
 </body>
