@@ -390,8 +390,16 @@
     .measure-tag { margin: 0; color: #3c6596; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; }
     .measure-item h3 { margin: 0.9rem 0 0; color: var(--ink); font-size: 1.2rem; font-weight: 500; letter-spacing: -0.02em; }
     .measure-body { margin: 0.55rem 0 0; max-width: 30rem; color: var(--soft); font-size: 0.95rem; line-height: 1.65; }
+    .measure-wide { grid-column: 1 / -1; }
+    .measure-wide .measure-body { max-width: 44rem; }
+    .measure-feats { display: grid; gap: 1.3rem 3rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+    .measure-feats strong { display: block; color: var(--ink); font-size: 0.95rem; font-weight: 500; }
+    .measure-feats span { display: block; margin-top: 0.25rem; max-width: 30rem; color: var(--soft); font-size: 0.92rem; line-height: 1.6; }
     @media (min-width: 700px) {
-      .measure-grid { grid-template-columns: 1fr 1fr; }
+      .measure-grid, .measure-feats { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 980px) {
+      .measure-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .process, #contacto { background: var(--wash); }
@@ -912,10 +920,16 @@
     <div class="wrap">
       <h2>IA que se puede medir.</h2>
       <div class="measure-grid">
-        <article class="measure-item">
+        <article class="measure-item measure-wide">
           <p class="measure-tag">RAG</p>
           <h3>Más que un RAG</h3>
-          <p class="measure-body">Varios modelos de frontera trabajan juntos sobre los documentos de la organización: mantienen el hilo de la conversación y citan la página de origen.</p>
+          <p class="measure-body">Buscar en un manual es solo el comienzo. Danebo Vertical está pensado para un entorno industrial: cerrar una falla en los menos pasos posibles, no sostener un monólogo con una IA.</p>
+          <ul class="measure-feats">
+            <li><strong>Contexto del caso</strong><span>Guarda el equipo, las lecturas y las comprobaciones pendientes, y compacta el historial en lugar de arrastrar toda la conversación.</span></li>
+            <li><strong>Menos turnos</strong><span>A lo sumo una pregunta por turno, la que decide el siguiente paso. Lo que ya se respondió no se vuelve a preguntar.</span></li>
+            <li><strong>Foto, voz y pantalla</strong><span>El técnico envía una foto desde el campo y su consulta le da el contexto. En pantalla, el detalle y las citas; en voz, la recomendación y la pregunta.</span></li>
+            <li><strong>Citas verificadas</strong><span>Cada afirmación técnica lleva su cita, y la frase cuya cita no está en la fuente se quita. Las comprobaciones de seguridad no se aplazan.</span></li>
+          </ul>
         </article>
         <article class="measure-item">
           <p class="measure-tag">MÓDULOS</p>
@@ -1038,7 +1052,7 @@
       <div>
         <h2>Casos de uso.</h2>
         <p class="product-mark">Danebo Vertical <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4h7v17"/><path d="M13 21V9h5v12"/><path d="M8 8h2M8 12h2M8 16h2M15 13h1.5M15 17h1.5"/></svg></p>
-        <p class="lead">Copiloto técnico con IA para el mantenimiento de ascensores y escaleras. Cuando un técnico se bloquea ante una falla, tiene que llamar a ingeniería de campo, que abre el manual o consulta a quien conoce ese código. Danebo Vertical deja esa respuesta en la mano del técnico: dicta la consulta sin teclear con guantes, la verifica en pantalla y la envía. La respuesta llega en texto y en voz, para que siga atento al equipo. La meta: atender equipos que hoy se rechazan por falta de conocimiento técnico.</p>
+        <p class="lead">Copiloto técnico con IA para el mantenimiento de ascensores y escaleras. Cuando un técnico se bloquea ante una falla, tiene que llamar a ingeniería de campo, que abre el manual o consulta a quien conoce ese código. Danebo Vertical deja esa respuesta en la mano del técnico: dicta la consulta sin teclear con guantes, adjunta una foto si hace falta, la verifica en pantalla y la envía. La respuesta llega en texto y en voz, para que siga atento al equipo. La meta: atender equipos que hoy se rechazan por falta de conocimiento técnico.</p>
         <ol class="feat-list">
           <li><button class="feat-item on" type="button" data-i="0"><em>01</em> Bases de conocimiento</button></li>
           <li><button class="feat-item" type="button" data-i="1"><em>02</em> Indexación</button></li>
@@ -1066,7 +1080,7 @@
             <div class="track"><b></b><b></b><b></b><i class="runner"></i></div>
             <div class="stops"><span>Data source</span><span>Embeddings</span><span>Rerank</span></div>
           </div>
-          <p class="feat-caption">Chunks, embeddings, data source y rerank, para mantener al día el conocimiento propio.</p>
+          <p class="feat-caption">Chunks, embeddings, data source y rerank, para mantener al día el conocimiento propio. Un modelo de frontera lee las páginas escaneadas.</p>
         </article>
         <article class="feat-panel" data-i="2">
           <div class="scene scene-live">
@@ -1089,7 +1103,7 @@
               </div>
             </div>
           </div>
-          <p class="feat-caption">El dictado se puede corregir antes de enviar y una capa de resolución semántica ayuda a entender la intención aunque haya errores. Búsqueda semántica, Retrieve, cita y guardrails, con varios modelos de frontera y lógica para mantener el hilo. Lee manuales en portugués y responde en español. La respuesta sale primero de la base de conocimiento; si se habilita, se enriquece con la base de datos de la empresa.</p>
+          <p class="feat-caption">El dictado se puede corregir antes de enviar y una capa de resolución semántica ayuda a entender la intención aunque haya errores. Citas, guardrails, hilo del caso y un modelo de frontera para las fotos. Lee manuales en portugués y responde en español. Primero consulta la base de conocimiento; si se habilita, complementa con la base de datos.</p>
         </article>
         <article class="feat-panel" data-i="3">
           <div class="scene scene-share">

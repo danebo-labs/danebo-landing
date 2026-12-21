@@ -390,8 +390,16 @@
     .measure-tag { margin: 0; color: #3c6596; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; }
     .measure-item h3 { margin: 0.9rem 0 0; color: var(--ink); font-size: 1.2rem; font-weight: 500; letter-spacing: -0.02em; }
     .measure-body { margin: 0.55rem 0 0; max-width: 30rem; color: var(--soft); font-size: 0.95rem; line-height: 1.65; }
+    .measure-wide { grid-column: 1 / -1; }
+    .measure-wide .measure-body { max-width: 44rem; }
+    .measure-feats { display: grid; gap: 1.3rem 3rem; margin: 1.6rem 0 0; padding: 0; list-style: none; }
+    .measure-feats strong { display: block; color: var(--ink); font-size: 0.95rem; font-weight: 500; }
+    .measure-feats span { display: block; margin-top: 0.25rem; max-width: 30rem; color: var(--soft); font-size: 0.92rem; line-height: 1.6; }
     @media (min-width: 700px) {
-      .measure-grid { grid-template-columns: 1fr 1fr; }
+      .measure-grid, .measure-feats { grid-template-columns: 1fr 1fr; }
+    }
+    @media (min-width: 980px) {
+      .measure-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .process, #contacto { background: var(--wash); }
@@ -912,10 +920,16 @@
     <div class="wrap">
       <h2>AI you can measure.</h2>
       <div class="measure-grid">
-        <article class="measure-item">
+        <article class="measure-item measure-wide">
           <p class="measure-tag">RAG</p>
           <h3>More than RAG</h3>
-          <p class="measure-body">Several frontier models work together over the organization's documents: they keep the thread of the conversation and cite the source page.</p>
+          <p class="measure-body">Searching a manual is only the start. Danebo Vertical is built for industrial work: closing a fault in as few steps as possible, not holding a monologue with an AI.</p>
+          <ul class="measure-feats">
+            <li><strong>Case context</strong><span>It keeps the equipment, the readings, and the pending checks, and compacts the history instead of dragging the whole conversation along.</span></li>
+            <li><strong>Fewer turns</strong><span>At most one question per turn, the one that decides the next step. What was already answered is not asked again.</span></li>
+            <li><strong>Photo, voice, and screen</strong><span>The technician sends a photo from the field and their question gives it context. The screen shows detail and citations; the voice says the recommendation and the question.</span></li>
+            <li><strong>Verified citations</strong><span>Every technical claim carries a citation, and a sentence whose citation is not in the source is removed. Safety checks are never deferred.</span></li>
+          </ul>
         </article>
         <article class="measure-item">
           <p class="measure-tag">MODULES</p>
@@ -1038,7 +1052,7 @@
       <div>
         <h2>Use cases.</h2>
         <p class="product-mark">Danebo Vertical <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4h7v17"/><path d="M13 21V9h5v12"/><path d="M8 8h2M8 12h2M8 16h2M15 13h1.5M15 17h1.5"/></svg></p>
-        <p class="lead">An AI technical copilot for elevator and escalator maintenance. When a technician gets stuck on a fault, they have to call field engineering, who open the manual or ask someone who knows that code. Danebo Vertical puts that answer in the technician's hand: they dictate the question without typing in gloves, check it on screen, and send it. The answer comes back in text and in voice, so they can stay focused on the equipment. The goal: to maintain equipment that gets turned down today for lack of technical knowledge.</p>
+        <p class="lead">An AI technical copilot for elevator and escalator maintenance. When a technician gets stuck on a fault, they have to call field engineering, who open the manual or ask someone who knows that code. Danebo Vertical puts that answer in the technician's hand: they dictate the question without typing in gloves, attach a photo if needed, check it on screen, and send it. The answer comes back in text and in voice, so they can stay focused on the equipment. The goal: to maintain equipment that gets turned down today for lack of technical knowledge.</p>
         <ol class="feat-list">
           <li><button class="feat-item on" type="button" data-i="0"><em>01</em> Knowledge bases</button></li>
           <li><button class="feat-item" type="button" data-i="1"><em>02</em> Indexing</button></li>
@@ -1066,7 +1080,7 @@
             <div class="track"><b></b><b></b><b></b><i class="runner"></i></div>
             <div class="stops"><span>Data source</span><span>Embeddings</span><span>Rerank</span></div>
           </div>
-          <p class="feat-caption">Chunks, embeddings, data source, and rerank, to keep the organization's own knowledge up to date.</p>
+          <p class="feat-caption">Chunks, embeddings, data source, and rerank, to keep the organization's own knowledge up to date. A frontier model reads scanned pages.</p>
         </article>
         <article class="feat-panel" data-i="2">
           <div class="scene scene-live">
@@ -1089,7 +1103,7 @@
               </div>
             </div>
           </div>
-          <p class="feat-caption">Dictation can be corrected before sending, and a semantic resolution layer helps infer intent despite errors. Semantic search, Retrieve, citation, and guardrails, with several frontier models and logic to keep the thread. It reads manuals in Portuguese and answers in Spanish. The answer comes first from the knowledge base; if enabled, it is then enriched with the company's database.</p>
+          <p class="feat-caption">Dictation can be corrected before sending, and a semantic resolution layer helps infer intent despite errors. Citations, guardrails, a case thread, and a frontier model for photos. It reads manuals in Portuguese and answers in Spanish. It queries the knowledge base first; if enabled, the database then complements the answer.</p>
         </article>
         <article class="feat-panel" data-i="3">
           <div class="scene scene-share">
