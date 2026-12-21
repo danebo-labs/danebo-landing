@@ -18,7 +18,7 @@ DRY_RUN=()
 [[ "${1:-}" == "--dry-run" ]] && DRY_RUN=(--dryrun)
 
 sync() {
-  aws s3 sync . "s3://$BUCKET" "${DRY_RUN[@]}" --exclude '*' "$@"
+  aws s3 sync . "s3://$BUCKET" ${DRY_RUN[@]+"${DRY_RUN[@]}"} --exclude '*' "$@"
 }
 
 # Pages revalidate quickly; images can be cached for a day.
