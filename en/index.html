@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>danebo.ai | Applied software and AI engineering</title>
-  <meta name="description" content="danebo.ai designs and builds custom software, applies artificial intelligence, and connects systems so the work can run.">
+  <title>danebo.ai | RAG, conversational agents, and software engineering</title>
+  <meta name="description" content="danebo.ai designs and builds custom software, builds multi-model RAG systems, and connects systems so the work can run.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -207,9 +207,11 @@
       flex-direction: column;
       justify-content: flex-end;
       gap: 0.7rem;
-      flex: 1;
-      min-height: 230px;
+      flex: none;
+      height: 360px;
+      overflow: hidden;
       margin: 1rem 0;
+      mask-image: linear-gradient(transparent, #000 2.5rem);
     }
     .bubble {
       max-width: 90%;
@@ -264,12 +266,25 @@
       color: #93a0b2;
       font-size: 0.82rem;
     }
+    .bubble .src {
+      display: block;
+      margin-top: 0.55rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.02em;
+    }
+    .demo-note { margin: 0; padding-top: 0.2rem; color: var(--soft); font-family: var(--mono); font-size: 0.68rem; line-height: 1.5; }
     @keyframes fade-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     .intro .hero-grid > * { animation: fade-up .6s ease both; }
     .intro .hero-grid > :nth-child(2) { animation-delay: .12s; }
     .bubble { animation: fade-up .35s ease both; }
+    .bubble, .thinking { flex-shrink: 0; }
     @media (prefers-reduced-motion: reduce) {
       .intro .hero-grid > *, .bubble { animation: none; }
+      .thread { height: auto; overflow: visible; mask-image: none; }
     }
     .icon { width: 20px; height: 20px; color: var(--blue); }
     .icon.sm { width: 14px; height: 14px; }
@@ -568,7 +583,7 @@
       padding: 4.5rem 0 5rem;
     }
     .feat h2 { max-width: 14ch; }
-    .feat .lead { margin-top: 1rem; }
+    .feat .lead { margin-top: 1rem; font-size: 0.95rem; line-height: 1.6; }
     .feat-list { display: none; }
     .feat-stage { display: grid; gap: 1rem; margin-top: 2rem; }
     .feat-panel {
@@ -870,7 +885,7 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="kicker">SOFTWARE ENGINEERING · APPLIED AI · CONTINUOUS EVALUATION</p>
+          <p class="kicker">SOFTWARE ENGINEERING · MULTI-MODEL RAG · CONTINUOUS EVALUATION</p>
           <h1><span class="accent">We strengthen</span> your organization's processes.</h1>
           <p class="lead">Applied software and AI engineering. We design the system, connect what you already use, and leave the knowledge ready for the people who run the work.</p>
           <div class="actions">
@@ -882,10 +897,10 @@
             <div class="panel chat">
               <div class="panel-top">
                 <img class="chat-logo" src="../logo.png" alt="danebo.ai">
-                <span class="status">ILLUSTRATIVE EXAMPLE</span>
+                <span class="status">DEMO</span>
               </div>
               <div class="thread" id="hero-chat" aria-live="polite"></div>
-              <div class="composer">Tell us what you need to solve</div>
+              <p class="demo-note">From a Danebo Vertical test script, with condensed answers.</p>
             </div>
           </div>
         </div>
@@ -899,8 +914,8 @@
       <div class="measure-grid">
         <article class="measure-item">
           <p class="measure-tag">RAG</p>
-          <h3>Answers with a source</h3>
-          <p class="measure-body">Answers come from the organization's own documents and cite the page they came from.</p>
+          <h3>More than RAG</h3>
+          <p class="measure-body">Several frontier models work together over the organization's documents: they keep the thread of the conversation and cite the source page.</p>
         </article>
         <article class="measure-item">
           <p class="measure-tag">MODULES</p>
@@ -910,7 +925,7 @@
         <article class="measure-item">
           <p class="measure-tag">EVALS</p>
           <h3>Continuous evaluation</h3>
-          <p class="measure-body">Runners replay real scenarios against the system, with quality rubrics. Every prompt or model change is compared on answer quality, latency, and cost.</p>
+          <p class="measure-body">Runners replay scenarios built from field experience against the system, with quality rubrics. Every prompt or model change is compared on answer quality, latency, and cost.</p>
         </article>
         <article class="measure-item">
           <p class="measure-tag">SAIF</p>
@@ -1023,7 +1038,7 @@
       <div>
         <h2>Use cases.</h2>
         <p class="product-mark">Danebo Vertical <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4h7v17"/><path d="M13 21V9h5v12"/><path d="M8 8h2M8 12h2M8 16h2M15 13h1.5M15 17h1.5"/></svg></p>
-        <p class="lead">An AI technical copilot for the field. It guides vertical-trade technicians to the request and the fault, on time and hands-free. Built for low light, gloves, noise, and unstable connectivity. Notifications keep the operation visible to the team and to the client.</p>
+        <p class="lead">An AI technical copilot for elevator and escalator maintenance. When a technician gets stuck on a fault, they have to call field engineering, who open the manual or ask someone who knows that code. Danebo Vertical puts that answer in the technician's hand: they dictate the question without typing in gloves, check it on screen, and send it. The answer comes back in text and in voice, so they can stay focused on the equipment. The goal: to maintain equipment that gets turned down today for lack of technical knowledge.</p>
         <ol class="feat-list">
           <li><button class="feat-item on" type="button" data-i="0"><em>01</em> Knowledge bases</button></li>
           <li><button class="feat-item" type="button" data-i="1"><em>02</em> Indexing</button></li>
@@ -1042,7 +1057,7 @@
             <span class="float c3">Rules</span>
             <span class="float c4">Chunks</span>
           </div>
-          <p class="feat-caption">Organizational knowledge: batch parsing, prompts, rules, and chunks.</p>
+          <p class="feat-caption">The organization's own knowledge: manuals, electrical engineering drawings, and company procedures. Batch parsing, prompts, rules, and chunks.</p>
         </article>
         <article class="feat-panel" data-i="1">
           <div class="scene scene-auto">
@@ -1051,7 +1066,7 @@
             <div class="track"><b></b><b></b><b></b><i class="runner"></i></div>
             <div class="stops"><span>Data source</span><span>Embeddings</span><span>Rerank</span></div>
           </div>
-          <p class="feat-caption">Chunks, embeddings, data source, and rerank.</p>
+          <p class="feat-caption">Chunks, embeddings, data source, and rerank, to keep the organization's own knowledge up to date.</p>
         </article>
         <article class="feat-panel" data-i="2">
           <div class="scene scene-live">
@@ -1074,20 +1089,20 @@
               </div>
             </div>
           </div>
-          <p class="feat-caption">Interpreter, semantic search, Retrieve, cited presentation, and guardrails.</p>
+          <p class="feat-caption">Dictation can be corrected before sending, and a semantic resolution layer helps infer intent despite errors. Semantic search, Retrieve, citation, and guardrails, with several frontier models and logic to keep the thread. It reads manuals in Portuguese and answers in Spanish. The answer comes first from the knowledge base; if enabled, it is then enriched with the company's database.</p>
         </article>
         <article class="feat-panel" data-i="3">
           <div class="scene scene-share">
             <div class="wash"></div>
             <div class="share">
-              <header>Danebo Vertical <span>in pilot</span></header>
+              <header>Danebo Vertical <span>MVP stage</span></header>
               <div class="who"><i></i><div><strong>Notification channels</strong><span>WhatsApp, email</span></div></div>
               <div class="who"><i></i><div><strong>Dashboard</strong><span>Latency and tokens</span></div></div>
               <div class="who"><i></i><div><strong>Calibration</strong><span>Behavior tuning</span></div></div>
               <div class="who"><i></i><div><strong>Rubrics</strong><span>Answer quality</span></div></div>
             </div>
           </div>
-          <p class="feat-caption">Notification channels, latency, tokens, calibration, and answer quality.</p>
+          <p class="feat-caption">WhatsApp and email notifications that keep the operation visible to the team and to the client, a usage dashboard with latency and tokens, reports of each interaction's trace, calibration, and answer quality. That history can be used to pull statistics, such as the most common faults.</p>
         </article>
       </div>
     </div>
@@ -1178,7 +1193,7 @@
       ["APIs and production delivery", "From the decision to a system in production: the API, the tests, the metrics, scale, and availability."],
       ["Systems and channel integration", "We connect the systems and channels you already use, so the process runs from one end to the other."],
       ["Architecture and scalability", "We redesign systems in production: availability, scale, and quality."],
-      ["Applied AI for the work", "Copilots and multi-step agents over company knowledge, connected through MCP, with the source in view."]
+      ["Applied AI for the work", "Copilots and multi-step agents with RAG over company knowledge: they answer collaborators' questions and explain the organization's own processes, connected through MCP, with the source in view."]
     ];
     var serviceTitle = document.getElementById("service-title");
     var serviceBody = document.getElementById("service-body");
@@ -1230,18 +1245,32 @@
       });
     });
 
-    var scenes = [
-      ["The team copies orders from WhatsApp into the system. Can that stop?", "Yes. We connect that channel to the system they already use, and the order is recorded without the copy."],
-      ["When a machine fails, the technician searches manuals that run to hundreds of pages.", "An assistant over that documentation answers in the moment and shows which page it came from."],
-      ["We want to apply AI, and the solution is not defined yet.", "We start from the problem. We agree on a first scope and build it to see whether it does the work."]
+    var turns = [
+      ["Elevator with a BL6 control stopped at floor 2, doors open. It shows Er26. They already reset it and it came back.",
+       "Er26: the state of the door interlock contactor does not match its coil (inputs X14 and X30). The manual says to check that contactor's terminal and coil. What do you see there?",
+       "Source: BL6 error codes, p. 3"],
+      ["With the door closed the contactor pulls in, but no signal reaches X14.",
+       "If the contactor pulls in, the coil responds: the fault is in the run up to X14. What do you see at terminal X14 and its wire?",
+       ""],
+      ["Why isn't it the door?",
+       "Er26 does not describe the door: it is about the contactor and its signal. Let's stay on X14.",
+       ""],
+      ["The contactor's auxiliary contact was burnt. I replaced it and it made several trips with no fault.",
+       "Case recorded: Er26, no signal at X14, auxiliary contact replaced, several trips with no fault. That is the likely cause, not confirmed. Wiring to X14 and X30 was not measured.",
+       "Source: BL6 error codes, p. 3"]
     ];
     var thread = document.getElementById("hero-chat");
-    var scene = 0;
-    var timers = [];
-    function bubble(kind, text) {
+    var turn = 0;
+    function bubble(kind, text, source) {
       var node = document.createElement("p");
       node.className = "bubble " + kind;
       node.textContent = text;
+      if (source) {
+        var src = document.createElement("span");
+        src.className = "src";
+        src.textContent = source;
+        node.appendChild(src);
+      }
       thread.appendChild(node);
     }
     function thinking() {
@@ -1251,30 +1280,26 @@
       thread.appendChild(node);
       return node;
     }
-    function later(fn, ms) {
-      timers.push(setTimeout(fn, ms));
-    }
     function play() {
-      timers.forEach(clearTimeout);
-      timers = [];
-      thread.replaceChildren();
-      var pair = scenes[scene];
-      bubble("user", pair[0]);
-      later(function () {
+      if (turn === 0) thread.replaceChildren();
+      var t = turns[turn];
+      bubble("user", t[0]);
+      setTimeout(function () {
         var wait = thinking();
-        later(function () {
+        setTimeout(function () {
           wait.remove();
-          bubble("bot", pair[1]);
-          later(function () {
-            scene = (scene + 1) % scenes.length;
-            play();
-          }, 3200);
+          bubble("bot", t[1], t[2]);
+          var last = turn === turns.length - 1;
+          turn = last ? 0 : turn + 1;
+          setTimeout(play, last ? 9000 : 4200);
         }, 1100);
       }, 700);
     }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      bubble("user", scenes[0][0]);
-      bubble("bot", scenes[0][1]);
+      turns.forEach(function (t) {
+        bubble("user", t[0]);
+        bubble("bot", t[1], t[2]);
+      });
     } else {
       play();
     }
