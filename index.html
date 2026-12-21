@@ -208,11 +208,12 @@
       justify-content: flex-end;
       gap: 0.7rem;
       flex: none;
-      height: 360px;
+      height: 330px;
       overflow: hidden;
-      margin: 1rem 0;
-      mask-image: linear-gradient(transparent, #000 2.5rem);
+      margin: 0.8rem 0;
+      mask-image: linear-gradient(transparent, #000 0.6rem);
     }
+    .thread .bubble { padding: 0.6rem 0.85rem; font-size: 0.86rem; line-height: 1.45; }
     .bubble {
       max-width: 90%;
       margin: 0;
@@ -376,6 +377,40 @@
       .marquee-track { animation: none; width: auto; justify-content: center; }
       .marquee-group.loop { display: none; }
       .marquee-group { flex-wrap: wrap; width: min(1120px, calc(100% - 48px)); justify-content: center; padding-right: 0; }
+    }
+
+    .actions { flex-wrap: wrap; column-gap: 1.2rem; }
+    .actions .btn, .case-link { white-space: nowrap; }
+    .case-link { align-self: center; color: var(--soft); font-family: var(--mono); font-size: 0.78rem; transition: color .15s ease; }
+    .case-link:hover { color: var(--ink); }
+
+    .demo { display: flex; flex-direction: column; height: 584px; padding: 1.1rem 1.2rem 0.9rem; background: #fff; }
+    .demo-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); color: var(--navy); font-size: 0.9rem; font-weight: 500; }
+    .demo-brand { display: inline-flex; align-items: center; gap: 0.55rem; }
+    .demo-brand img { width: auto; height: 24px; }
+    .demo-thread { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: 0.4rem; min-height: 0; margin: 0.6rem 0; overflow: hidden; mask-image: linear-gradient(transparent, #000 0.6rem); }
+    .demo-thread .bubble { padding: 0.5rem 0.75rem; font-size: 0.82rem; line-height: 1.4; }
+    .demo-bar { display: flex; align-items: center; gap: 0.7rem; min-height: 62px; padding: 0.55rem 0.8rem; border-radius: 12px; background: var(--bg); }
+    .demo-mic { flex: 0 0 auto; width: 18px; height: 18px; color: var(--soft); }
+    .demo-text { flex: 1; margin: 0; color: var(--ink); font-size: 0.8rem; line-height: 1.4; }
+    .demo[data-state="listening"] .demo-mic, .demo[data-state="speaking"] .demo-mic { color: #3c6596; }
+    .wave { display: none; flex: 0 0 auto; align-items: center; gap: 3px; height: 24px; }
+    .demo[data-state="listening"] .wave, .demo[data-state="speaking"] .wave { display: flex; }
+    .wave i { width: 2px; height: 100%; border-radius: 2px; background: #3c6596; transform: scaleY(.18); animation: wave .9s ease-in-out infinite; }
+    .wave i:nth-child(3n) { animation-delay: .15s; }
+    .wave i:nth-child(3n+1) { animation-delay: .32s; }
+    .wave i:nth-child(4n) { animation-duration: .7s; }
+    .wave i:nth-child(5n) { animation-duration: 1.15s; }
+    @keyframes wave { 50% { transform: scaleY(1); } }
+    .demo-send { display: none; flex: 0 0 auto; width: 28px; height: 28px; place-items: center; border-radius: 50%; background: #1b3965; color: #fff; }
+    .demo[data-state="typed"] .demo-send { display: grid; }
+    .demo-voice { align-self: center; margin-top: 0.6rem; padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); font-family: var(--mono); font-size: 0.72rem; cursor: pointer; }
+    .demo-voice:hover { border-color: var(--navy); }
+    .demo-voice[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+    @media (max-width: 500px) { .demo { height: 600px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .wave i { animation: none; }
+      .demo-thread { justify-content: flex-start; overflow-y: auto; mask-image: none; }
     }
 
     .stack-head { padding: 2.4rem 24px 1.2rem; border-top: 1px solid var(--line); background: #fff; text-align: center; }
@@ -580,7 +615,7 @@
       font-weight: 500;
     }
     .product-mark svg { width: 18px; height: 18px; flex: 0 0 auto; }
-    .chat-logo { width: 34px; height: 34px; display: block; }
+    .panel-label { color: var(--navy); font-size: 0.9rem; font-weight: 500; }
     .foot-logo { width: 40px; height: 40px; display: block; }
 
     .feat { height: auto; background: #f7f8fa; }
@@ -898,17 +933,18 @@
           <p class="lead">Ingeniería de software e IA aplicada. Diseñamos el sistema, conectamos lo que ya usas y dejamos el conocimiento listo para quien opera.</p>
           <div class="actions">
             <a class="btn btn-navy" href="#contacto">Conversemos sobre tu proyecto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="case-link" href="#funciones">Ver el caso en ascensores →</a>
           </div>
         </div>
         <div class="mock">
           <div class="glass">
             <div class="panel chat">
               <div class="panel-top">
-                <img class="chat-logo" src="logo.png" alt="danebo.ai">
+                <span class="panel-label">Conocimiento de tu empresa</span>
                 <span class="status">DEMO</span>
               </div>
               <div class="thread" id="hero-chat" aria-live="polite"></div>
-              <p class="demo-note">Caso de un guion de prueba de Danebo Vertical, con respuestas resumidas.</p>
+              <p class="demo-note">Ejemplo ilustrativo. Así responde un sistema sobre los documentos de tu organización.</p>
             </div>
           </div>
         </div>
@@ -1054,24 +1090,26 @@
         <p class="product-mark">Danebo Vertical <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V4h7v17"/><path d="M13 21V9h5v12"/><path d="M8 8h2M8 12h2M8 16h2M15 13h1.5M15 17h1.5"/></svg></p>
         <p class="lead">Copiloto técnico con IA para el mantenimiento de ascensores y escaleras. Cuando un técnico se bloquea ante una falla, tiene que llamar a ingeniería de campo, que abre el manual o consulta a quien conoce ese código. Danebo Vertical deja esa respuesta en la mano del técnico: dicta la consulta sin teclear con guantes, adjunta una foto si hace falta, la verifica en pantalla y la envía. La respuesta llega en texto y en voz, para que siga atento al equipo. La meta: atender equipos que hoy se rechazan por falta de conocimiento técnico.</p>
         <ol class="feat-list">
-          <li><button class="feat-item on" type="button" data-i="0"><em>01</em> Bases de conocimiento</button></li>
-          <li><button class="feat-item" type="button" data-i="1"><em>02</em> Indexación</button></li>
+          <li><button class="feat-item on" type="button" data-i="0"><em>01</em> La falla, en vivo</button></li>
+          <li><button class="feat-item" type="button" data-i="1"><em>02</em> Conocimiento e indexación</button></li>
           <li><button class="feat-item" type="button" data-i="2"><em>03</em> Intérprete y presentación</button></li>
           <li><button class="feat-item" type="button" data-i="3"><em>04</em> Integración</button></li>
         </ol>
       </div>
       <div class="feat-stage">
         <article class="feat-panel on" data-i="0">
-          <div class="scene scene-search">
-            <div class="wash"></div>
-            <div class="ring"></div>
-            <p class="scene-word tight">Organización</p>
-            <span class="float c1">Batch parsing</span>
-            <span class="float c2">Prompts</span>
-            <span class="float c3">Reglas</span>
-            <span class="float c4">Chunks</span>
+          <div class="demo" id="demo" data-state="idle">
+            <div class="demo-top"><span class="demo-brand"><img src="logos/danebo-claro.png" alt="">Danebo Vertical</span><span class="status">DEMO</span></div>
+            <div class="demo-thread" id="demo-thread"></div>
+            <div class="demo-bar">
+              <svg class="demo-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              <p class="demo-text" id="demo-text"></p>
+              <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="demo-send" aria-hidden="true">→</span>
+            </div>
+            <button class="demo-voice" id="demo-voice" type="button" aria-pressed="false">Escuchar con voz</button>
           </div>
-          <p class="feat-caption">Conocimiento propio de la organización: manuales, planos de ingeniería eléctrica y procedimientos de la empresa. Batch parsing, prompts, reglas y chunks.</p>
+          <p class="feat-caption">Caso de un guion de prueba, con respuestas resumidas. Activa la voz para escuchar el resumen hablado.</p>
         </article>
         <article class="feat-panel" data-i="1">
           <div class="scene scene-auto">
@@ -1080,7 +1118,7 @@
             <div class="track"><b></b><b></b><b></b><i class="runner"></i></div>
             <div class="stops"><span>Data source</span><span>Embeddings</span><span>Rerank</span></div>
           </div>
-          <p class="feat-caption">Chunks, embeddings, data source y rerank, para mantener al día el conocimiento propio. Un modelo de frontera lee las páginas escaneadas.</p>
+          <p class="feat-caption">Conocimiento propio de la organización: manuales, planos de ingeniería eléctrica y procedimientos de la empresa. Chunks, embeddings y rerank lo mantienen al día; un modelo de frontera lee las páginas escaneadas.</p>
         </article>
         <article class="feat-panel" data-i="2">
           <div class="scene scene-live">
@@ -1259,23 +1297,8 @@
       });
     });
 
-    var turns = [
-      ["Ascensor con control BL6 detenido en el piso 2, puertas abiertas. Sale Er26. Ya lo reiniciaron y volvió.",
-       "Er26: el estado del contactor de interbloqueo de puerta no coincide con su bobina (entradas X14 y X30). El manual pide verificar el terminal y la bobina de ese contactor. ¿Qué observas ahí?",
-       "Fuente: Códigos de error BL6, p. 3"],
-      ["Con la puerta cerrada el contactor entra, pero no llega la señal a X14.",
-       "Si el contactor entra, la bobina responde: lo que falla es el tramo hasta X14. ¿Qué ves en el borne X14 y en su cable?",
-       ""],
-      ["¿Por qué no es la puerta?",
-       "Er26 no describe la puerta: habla del contactor y de su señal. Sigamos en X14.",
-       ""],
-      ["El contacto auxiliar del contactor estaba quemado. Lo cambié y hizo varios viajes sin falla.",
-       "Caso registrado: Er26, sin señal en X14, contacto auxiliar reemplazado, varios viajes sin falla. Es la causa probable, sin confirmar. No se midió el cableado a X14 y X30.",
-       "Fuente: Códigos de error BL6, p. 3"]
-    ];
-    var thread = document.getElementById("hero-chat");
-    var turn = 0;
-    function bubble(kind, text, source) {
+    var reduceChat = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function bubble(thread, kind, text, source) {
       var node = document.createElement("p");
       node.className = "bubble " + kind;
       node.textContent = text;
@@ -1287,35 +1310,186 @@
       }
       thread.appendChild(node);
     }
-    function thinking() {
+    function thinking(thread) {
       var node = document.createElement("div");
       node.className = "thinking";
       node.innerHTML = "<i></i><i></i><i></i>";
       thread.appendChild(node);
       return node;
     }
-    function play() {
-      if (turn === 0) thread.replaceChildren();
-      var t = turns[turn];
-      bubble("user", t[0]);
+
+    var heroTurns = [
+      ["¿Qué se necesita para un cambio en producción?", "Registrarlo, probarlo antes y que lo apruebe el responsable del sistema.", "Fuente: procedimiento de cambios · aprobación"],
+      ["¿Y si es urgente?", "Lo aprueba el responsable de turno y el registro se completa después.", "Fuente: procedimiento de cambios · urgencias"]
+    ];
+    var heroThread = document.getElementById("hero-chat");
+    var heroTurn = 0;
+    function playHero() {
+      if (heroTurn === 0) heroThread.replaceChildren();
+      var t = heroTurns[heroTurn];
+      bubble(heroThread, "user", t[0]);
       setTimeout(function () {
-        var wait = thinking();
+        var wait = thinking(heroThread);
         setTimeout(function () {
           wait.remove();
-          bubble("bot", t[1], t[2]);
-          var last = turn === turns.length - 1;
-          turn = last ? 0 : turn + 1;
-          setTimeout(play, last ? 9000 : 4200);
+          bubble(heroThread, "bot", t[1], t[2]);
+          var last = heroTurn === heroTurns.length - 1;
+          heroTurn = last ? 0 : heroTurn + 1;
+          setTimeout(playHero, last ? 7000 : 3600);
         }, 1100);
       }, 700);
     }
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      turns.forEach(function (t) {
-        bubble("user", t[0]);
-        bubble("bot", t[1], t[2]);
+    if (reduceChat) {
+      heroTurns.forEach(function (t) {
+        bubble(heroThread, "user", t[0]);
+        bubble(heroThread, "bot", t[1], t[2]);
       });
     } else {
-      play();
+      playHero();
+    }
+
+    // [consulta, respuesta en pantalla, fuente, resumen en voz]
+    var demoTurns = [
+      ["Ascensor con control BL6 detenido en el piso 2, puertas abiertas. Sale Er26 y vuelve tras reiniciar.", "Er26: el contactor de interbloqueo de puerta no coincide con su bobina (X14 y X30). Verifica su terminal y su bobina. ¿Qué observas?", "Fuente: Códigos de error BL6, p. 3", "E R 26: el contactor de puerta no coincide con su bobina. Verifica terminal y bobina. ¿Qué observas?"],
+      ["El contactor entra, pero no llega señal a X14.", "Entonces la bobina responde: la falla está en el tramo hasta X14. ¿Qué ves en el borne y su cable?", "", "La bobina responde. ¿Qué ves en el borne X 14 y en su cable?"],
+      ["El contacto auxiliar estaba quemado. Lo cambié e hizo varios viajes sin falla.", "Caso registrado. Causa probable, sin confirmar: no se midió el cableado a X14 y X30.", "", "Caso registrado. Causa probable, sin confirmar."]
+    ];
+    var demoUi = {"lang": "es-US", "listening": "Dictando…", "thinking": "Buscando en el manual…", "speaking": "Respuesta en voz", "idle": "Caso cerrado", "listen": "Escuchar con voz", "mute": "Silenciar voz", "fail": "La voz no arrancó. Reinicia el navegador y reintenta"};
+    var demo = document.getElementById("demo");
+    var demoThread = document.getElementById("demo-thread");
+    var demoText = document.getElementById("demo-text");
+    var voiceBtn = document.getElementById("demo-voice");
+    var synth = window.speechSynthesis;
+    var voiceOn = false;
+    var demoRun = 0;
+    function setDemo(state, text) {
+      demo.setAttribute("data-state", state);
+      demoText.textContent = text;
+    }
+    // Mismo criterio que la app: sonar como persona pesa más que el acento; fuera las voces sintéticas de Apple.
+    function pickVoice(lang) {
+      var natural = /natural|neural|online|premium|enhanced|mejorad|^google/i;
+      var woman = /(^|[^a-z\u00e0-\u00ff])(google español|paulina|m[oó]nica|marisol|ang[eé]lica|francisca|helena|laura|sabina|elvira|dalia|paloma|camila|lupe|isabela|elena|ximena|andrea|samantha|google us english|aria|jenny)($|[^a-z\u00e0-\u00ff])/i;
+      var robotic = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|wobble|zarvox|trinoids|fred|organ|good news|jester|junior|kathy|ralph|superstar|whisper)($|[^a-z])/i;
+      function score(v) {
+        var region = v.lang.split(/[-_]/)[1] || "";
+        var accent = lang.slice(0, 2) !== "es" ? 0 : region === "CL" ? 4 : /^(MX|US|419)$/.test(region) ? 2 : 0;
+        return (woman.test(v.name) ? 16 : 0) + (natural.test(v.name) ? 8 : 0) + accent + (v.localService ? 1 : 0);
+      }
+      return synth.getVoices()
+        .filter(function (v) { return v.lang.slice(0, 2) === lang.slice(0, 2) && !robotic.test(v.name); })
+        .sort(function (a, b) { return score(b) - score(a); })[0];
+    }
+    if (synth) synth.getVoices();
+    function speak(text, done) {
+      var finished = false;
+      function end() {
+        if (finished) return;
+        finished = true;
+        if (done) done();
+      }
+      if (!voiceOn || !synth) { setTimeout(end, 3500); return; }
+      var utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = demoUi.lang;
+      var voice = pickVoice(demoUi.lang);
+      if (voice) utterance.voice = voice;
+      var run = demoRun;
+      var started = false;
+      // Si el motor de voz del navegador está trabado no llega ningún evento: hay que decirlo.
+      function fail() {
+        if (started || finished || run !== demoRun || !voiceOn) return;
+        voiceOn = false;
+        voiceBtn.setAttribute("aria-pressed", "false");
+        voiceBtn.textContent = demoUi.fail;
+        end();
+        synth.cancel();
+      }
+      utterance.onstart = function () { started = true; };
+      utterance.onend = end;
+      utterance.onerror = function (event) {
+        if (event.error === "canceled" || event.error === "interrupted") end(); else fail();
+      };
+      demo.utterance = utterance; // evita que Chrome lo descarte antes de onend
+      synth.resume();
+      synth.speak(utterance);
+      setTimeout(fail, 5000);
+      setTimeout(end, 15000);
+    }
+    function stopDemo() {
+      demoRun += 1;
+      if (synth && (synth.speaking || synth.pending)) synth.cancel();
+    }
+    function playDemo(immediate) {
+      stopDemo();
+      var mine = demoRun;
+      function wait(ms, fn) {
+        setTimeout(function () { if (mine === demoRun) fn(); }, ms);
+      }
+      function reply(i) {
+        var t = demoTurns[i];
+        bubble(demoThread, "bot", t[1], t[2]);
+        setDemo("speaking", demoUi.speaking);
+        speak(t[3], function () {
+          if (mine !== demoRun) return;
+          wait(900, function () {
+            if (i + 1 < demoTurns.length) { step(i + 1); return; }
+            setDemo("idle", demoUi.idle);
+            wait(8000, playDemo);
+          });
+        });
+      }
+      function step(i) {
+        var t = demoTurns[i];
+        setDemo("listening", demoUi.listening);
+        wait(1400, function () {
+          setDemo("typed", t[0]);
+          wait(1600, function () {
+            setDemo("thinking", demoUi.thinking);
+            bubble(demoThread, "user", t[0]);
+            var dots = thinking(demoThread);
+            wait(1100, function () {
+              dots.remove();
+              reply(i);
+            });
+          });
+        });
+      }
+      demoThread.replaceChildren();
+      if (!immediate) { step(0); return; }
+      // Con voz, la primera respuesta suena dentro del clic: Safari lo exige.
+      bubble(demoThread, "user", demoTurns[0][0]);
+      reply(0);
+    }
+    if (!synth) voiceBtn.hidden = true;
+    voiceBtn.addEventListener("click", function () {
+      voiceOn = !voiceOn;
+      voiceBtn.setAttribute("aria-pressed", voiceOn ? "true" : "false");
+      voiceBtn.textContent = voiceOn ? demoUi.mute : demoUi.listen;
+      stopDemo();
+      if (!voiceOn) { if (!reduceChat) playDemo(); return; }
+      if (!reduceChat) { playDemo(true); return; }
+      var run = demoRun;
+      (function next(i) {
+        if (i < demoTurns.length && run === demoRun && voiceOn) speak(demoTurns[i][3], function () { next(i + 1); });
+      })(0);
+    });
+    window.addEventListener("pagehide", stopDemo);
+    if (reduceChat) {
+      demoTurns.forEach(function (t) {
+        bubble(demoThread, "user", t[0]);
+        bubble(demoThread, "bot", t[1], t[2]);
+      });
+      setDemo("idle", demoUi.idle);
+    } else if ("IntersectionObserver" in window) {
+      var demoSeen = false;
+      new IntersectionObserver(function (entries) {
+        var visible = entries[entries.length - 1].isIntersecting;
+        if (visible === demoSeen) return;
+        demoSeen = visible;
+        if (visible) playDemo(); else stopDemo();
+      }, { threshold: 0.4 }).observe(demo);
+    } else {
+      playDemo();
     }
 
     document.getElementById("consulta").addEventListener("submit", function (event) {
