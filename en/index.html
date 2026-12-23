@@ -372,14 +372,6 @@
     .about { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
     .about h3 { margin: 0; color: var(--navy); font-size: 1.5rem; font-weight: 500; }
     .role { margin: 0.25rem 0 0; color: #557aa9; font-size: 0.92rem; }
-    .certs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.6rem; }
-    .certs span {
-      padding: 0.45rem 0.75rem;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: #66778d;
-      font-size: 0.75rem;
-    }
 
     form {
       padding: 1.5rem;
@@ -409,7 +401,6 @@
       padding-top: 1.8rem;
       border-top: 1px solid var(--line);
     }
-    .foot p { max-width: 18rem; margin: 0.9rem 0 0; color: #7a8798; font-size: 0.92rem; }
     .foot-links { display: flex; flex-wrap: wrap; gap: 1rem 1.3rem; color: #7a8798; font-size: 0.78rem; }
     .foot-links a:hover { color: #1b3965; }
 
@@ -479,10 +470,6 @@
     .rows li { padding: 1.4rem 0; border-top: 1px solid var(--line); }
     .rows strong { display: block; color: var(--navy); font-size: 1.1rem; font-weight: 500; }
     .rows span { display: block; margin-top: 0.35rem; color: var(--soft); font-size: 0.95rem; line-height: 1.6; }
-    .sub { margin: 0; color: var(--navy); font-size: 0.95rem; font-weight: 500; }
-    .certs { margin: 0.9rem 0 0; padding: 0; list-style: none; }
-    .certs li { padding: 0.45rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; color: #53657c; font-size: 0.8rem; }
-    .cert-block { padding-top: 1.4rem; border-top: 1px solid var(--line); }
     .vertical { background: #fff; }
     .vertical-sub { margin: 0.7rem 0 0; color: #3c6596; font-size: 1.2rem; font-weight: 500; }
     .story { margin-top: 1.4rem; color: #53657c; font-size: 1.02rem; line-height: 1.7; }
@@ -720,8 +707,8 @@
     <div class="wrap">
       <div class="services-head">
         <p class="eyebrow">How we work</p>
-        <h2>We refine it with you, turn by turn.</h2>
-        <p class="lead">Incremental deliveries and direct communication with whoever builds it, until the result works in the operation.</p>
+        <h2>We iterate with you toward the result you need.</h2>
+        <p class="lead">Incremental deliveries and direct communication with the people who build it. Each step is measured against the agreed success criteria.</p>
       </div>
       <ol class="stages">
         <li>
@@ -754,10 +741,10 @@
       <div>
         <p class="eyebrow">Product</p>
         <h2>Danebo Vertical</h2>
-        <p class="vertical-sub">Frontier AI that supports vertical mobility operations</p>
-        <div class="story"><p>Voice interaction for the people who maintain elevators and escalators. Technicians get the precise guidance to resolve every request on time.</p></div>
+        <p class="vertical-sub">A multimodal solution that supports vertical mobility operations</p>
+        <div class="story"><p>Voice, text and photo interaction for the people who maintain elevators and escalators. Technicians get the precise guidance to resolve every request on time.</p></div>
         <ul class="rows">
-          <li><strong>Experience stays in the company</strong><span>Bring your senior technicians' procedures and guidelines into the solution. AI models draw on them to generate the answer.</span></li>
+          <li><strong>Experience stays in the company</strong><span>Bring your senior technicians' procedures and guidelines into the solution. Multimodal models draw on them to generate answers.</span></li>
           <li><strong>Operations in plain view</strong><span>End-to-end traceability and reports for every case. We integrate notifications with your internal tools and communication channels.</span></li>
           <li><strong>More equipment, more clients</strong><span>Upload manuals for equipment you don't service today and open the door to new contracts.</span></li>
         </ul>
@@ -793,7 +780,7 @@
       <ul class="own-list">
         <li><strong>Less dependence on a few people</strong><span>Your experts' knowledge becomes available to the whole team.</span></li>
         <li><strong>Decisions with evidence</strong><span>Every answer shows where it comes from and every case is recorded.</span></li>
-        <li><strong>Your information stays yours</strong><span>Your manuals and procedures are kept private.</span></li>
+        <li><strong>Your information, governed</strong><span>We define with you which sources the AI uses, who has access, how long they are kept and what gets recorded.</span></li>
       </ul>
       <div class="own-foot">
         <p>Industrial machinery · HVAC · Energy · Mining · Manufacturing</p>
@@ -816,16 +803,8 @@
             <li><strong>Quality and cost in balance</strong><span>We compare models and configurations until we reach quality answers at a sustainable cost.</span></li>
             <li><strong>APIs and event-driven systems</strong><span>User, account and product management for enterprise customers, with asynchronous messaging on AWS.</span></li>
             <li><strong>Continuous delivery to production</strong><span>Automated tests, code review and several deployments a day.</span></li>
+            <li><strong>Governance by design</strong><span>Answers with cited sources, a record of every case, access control by company and user feedback.</span></li>
           </ul>
-          <div class="cert-block">
-            <h3 class="sub">Professional certifications on our team</h3>
-            <ul class="certs">
-              <li>AWS Certified Solutions Architect – Associate</li>
-              <li>AWS Certified Developer – Associate</li>
-              <li>Google Cloud Generative AI Leader</li>
-              <li>Professional Scrum Master</li>
-            </ul>
-          </div>
         </div>
       </div>
     </div>
@@ -859,7 +838,6 @@
     <div class="wrap foot">
       <div>
         <img class="foot-logo" src="../logo.png" alt="danebo.ai">
-        <p>IT consulting: applied AI, APIs, integrations and AWS architecture.</p>
       </div>
       <div class="foot-links">
         <a href="#servicios">Services</a>
