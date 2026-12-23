@@ -90,7 +90,7 @@
     }
     h1, h2 { font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; }
     h1 { margin: 0; max-width: 14ch; font-size: clamp(2.6rem, 6vw, 4.5rem); }
-    h2 { margin: 1.1rem 0 0; color: var(--navy); font-size: clamp(2.1rem, 4vw, 3rem); }
+    h2 { margin: 1.1rem 0 0; color: var(--navy); font-size: clamp(2.1rem, 4vw, 3rem); text-wrap: balance; }
     .lead { max-width: 38rem; color: var(--muted); font-size: 1.05rem; line-height: 1.7; }
     .intro h1 {
       color: var(--ink);
@@ -110,7 +110,7 @@
     }
     .hero .wrap { position: relative; padding-top: 1rem; padding-bottom: 1rem; }
     .intro { background: #fff; color: var(--ink); }
-    .intro .wrap { padding: 5rem 0 5.5rem; }
+    .intro .wrap { padding: 0; }
     nav {
       display: flex;
       align-items: center;
@@ -300,11 +300,11 @@
     .actions { flex-wrap: wrap; column-gap: 1.2rem; }
     .actions .btn { white-space: nowrap; }
 
-    .demo { display: flex; flex-direction: column; height: 584px; padding: 1.1rem 1.2rem 0.9rem; background: #fff; }
+    .demo { display: flex; flex-direction: column; height: 500px; padding: 1.1rem 1.2rem 0.9rem; background: #fff; }
     .demo-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); color: var(--navy); font-size: 0.9rem; font-weight: 500; }
     .demo-brand { display: inline-flex; align-items: center; gap: 0.55rem; }
     .demo-brand img { width: auto; height: 24px; }
-    .demo-thread { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; gap: 0.4rem; min-height: 0; margin: 0.6rem 0; overflow: hidden; mask-image: linear-gradient(transparent, #000 0.6rem); }
+    .demo-thread { display: flex; flex: 1; flex-direction: column; gap: 0.4rem; min-height: 0; margin: 0.2rem 0 0.6rem; padding-top: 0.7rem; overflow: hidden; mask-image: linear-gradient(transparent, #000 0.6rem); }
     .demo-thread .bubble { padding: 0.5rem 0.75rem; font-size: 0.82rem; line-height: 1.4; }
     .demo-bar { display: flex; align-items: center; gap: 0.7rem; min-height: 62px; padding: 0.55rem 0.8rem; border-radius: 12px; background: var(--bg); }
     .demo-mic { flex: 0 0 auto; width: 18px; height: 18px; color: var(--soft); }
@@ -323,7 +323,7 @@
     .demo-voice { align-self: center; margin-top: 0.6rem; padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--navy); font-family: var(--mono); font-size: 0.72rem; cursor: pointer; }
     .demo-voice:hover { border-color: var(--navy); }
     .demo-voice[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
-    @media (max-width: 500px) { .demo { height: 600px; } }
+    @media (max-width: 500px) { .demo { height: 540px; } }
     @media (prefers-reduced-motion: reduce) {
       .wave i { animation: none; }
       .demo-thread { justify-content: flex-start; overflow-y: auto; mask-image: none; }
@@ -389,7 +389,7 @@
     }
     .fields { display: grid; gap: 1.1rem; }
     label { display: grid; gap: 0.45rem; color: #53657c; font-size: 0.92rem; }
-    label span { color: #8794a5; font-size: 0.75rem; }
+    label small { color: #8794a5; font-size: 0.75rem; }
     input, textarea {
       width: 100%;
       padding: 0.75rem 0.9rem;
@@ -467,7 +467,7 @@
         grid-template-columns: 0.9fr 1.1fr;
       }
       .checks { grid-template-columns: repeat(3, 1fr); }
-      .intro .wrap { padding: 7rem 0 7.5rem; }
+      .intro .wrap { padding: 2rem 0 2.5rem; }
       .hero-grid { padding-top: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -491,7 +491,7 @@
     .vertical .rows li { padding: 1rem 0; }
     .demo-card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 60px rgba(23, 45, 82, .08); }
     .vertical-note { margin: 0.9rem 0 0; color: var(--soft); font-size: 0.88rem; }
-    select { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid #cfd9e5; border-radius: 8px; background: #f9fbfd; color: var(--ink); font: inherit; }
+    select { appearance: none; width: 100%; padding: 0.75rem 2.6rem 0.75rem 0.9rem; border: 1px solid #cfd9e5; border-radius: 8px; background: #f9fbfd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2353657c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 1.1rem; color: var(--ink); font: inherit; }
     select:focus { outline: 2px solid #bcd4f2; border-color: var(--blue); }
     a:focus-visible, button:focus-visible { outline: 3px solid #8bb6ee; outline-offset: 3px; }
     @media (min-width: 700px) {
@@ -846,7 +846,7 @@
         </div>
         <div class="fields" style="margin-top:1.1rem">
           <label>How can we help?<select name="topic" id="topic"><option>Applied AI</option><option>APIs, backend and integrations</option><option>AWS-based architecture and cloud services</option><option>Danebo Vertical demo</option><option>Partnership</option><option>Not sure yet</option></select></label>
-          <label>Company <span>(optional)</span><input name="company" autocomplete="organization"></label>
+          <label><span>Company <small>(optional)</small></span><input name="company" autocomplete="organization"></label>
           <label>What do you need to solve?<textarea required name="message" rows="5"></textarea></label>
         </div>
         <button class="btn btn-navy" style="margin-top:1.3rem" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -917,12 +917,14 @@
         node.appendChild(src);
       }
       thread.appendChild(node);
+      thread.scrollTop = thread.scrollHeight;
     }
     function thinking(thread) {
       var node = document.createElement("div");
       node.className = "thinking";
       node.innerHTML = "<i></i><i></i><i></i>";
       thread.appendChild(node);
+      thread.scrollTop = thread.scrollHeight;
       return node;
     }
 
@@ -997,7 +999,7 @@
       demoRun += 1;
       if (synth && (synth.speaking || synth.pending)) synth.cancel();
     }
-    function playDemo(immediate) {
+    function playDemo() {
       stopDemo();
       var mine = demoRun;
       function wait(ms, fn) {
@@ -1033,7 +1035,6 @@
         });
       }
       demoThread.replaceChildren();
-      if (!immediate) { step(0); return; }
       // Con voz, la primera respuesta suena dentro del clic: Safari lo exige.
       bubble(demoThread, "user", demoTurns[0][0]);
       reply(0);
@@ -1045,7 +1046,7 @@
       voiceBtn.textContent = voiceOn ? demoUi.mute : demoUi.listen;
       stopDemo();
       if (!voiceOn) { if (!reduceChat) playDemo(); return; }
-      if (!reduceChat) { playDemo(true); return; }
+      if (!reduceChat) { playDemo(); return; }
       var run = demoRun;
       (function next(i) {
         if (i < demoTurns.length && run === demoRun && voiceOn) speak(demoTurns[i][3], function () { next(i + 1); });
@@ -1057,8 +1058,11 @@
         bubble(demoThread, "user", t[0]);
         bubble(demoThread, "bot", t[1], t[2]);
       });
+      demoThread.scrollTop = 0;
       setDemo("idle", demoUi.idle);
     } else if ("IntersectionObserver" in window) {
+      bubble(demoThread, "user", demoTurns[0][0]);
+      bubble(demoThread, "bot", demoTurns[0][1], demoTurns[0][2]);
       var demoSeen = false;
       new IntersectionObserver(function (entries) {
         var visible = entries[entries.length - 1].isIntersecting;
