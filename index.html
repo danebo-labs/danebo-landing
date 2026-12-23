@@ -369,6 +369,9 @@
       color: var(--ink);
     }
     input:focus, textarea:focus { outline: 2px solid #bcd4f2; border-color: var(--blue); }
+    .trap { position: absolute; left: -9999px; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .form-privacy { margin: 0.9rem 0 0; color: #7a8798; font-size: 0.82rem; }
     .form-note { min-height: 1.4rem; margin: 0.9rem 0 0; color: #557aa9; font-size: 0.92rem; }
 
     footer { padding: 2.4rem 0 2.8rem; }
@@ -771,6 +774,7 @@
         <p class="lead"><a href="mailto:contacto@danebo.ai">contacto@danebo.ai</a></p>
       </div>
       <form id="consulta">
+        <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
         <div class="fields fields-2">
           <label>Nombre<input required name="name" autocomplete="name"></label>
           <label>Correo<input required type="email" name="email" autocomplete="email"></label>
@@ -781,6 +785,7 @@
           <label>¿Qué necesitas resolver?<textarea required name="message" rows="5"></textarea></label>
         </div>
         <button class="btn btn-navy" style="margin-top:1.3rem" type="submit">Enviar consulta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-privacy">Usamos tus datos solo para responder tu consulta.</p>
         <p class="form-note" role="status" id="form-note"></p>
       </form>
     </div>
@@ -1004,15 +1009,39 @@
       playDemo();
     }
 
-    document.getElementById("consulta").addEventListener("submit", function (event) {
-      event.preventDefault();
-      var data = new FormData(event.target);
-      var lines = ["Nombre: " + data.get("name"), "Correo: " + data.get("email")];
-      if (data.get("company")) lines.push("Empresa: " + data.get("company"));
-      lines.push("Tema: " + data.get("topic"), "", data.get("message"));
+    // Address of the contact function. If sending fails, the visitor's email app opens.
+    var contactUrl = "https://97k1je77ra.execute-api.us-east-1.amazonaws.com/contacto";
+    var form = document.getElementById("consulta");
+    var note = document.getElementById("form-note");
+
+    function openMail(data) {
+      var lines = ["Nombre: " + data.name, "Correo: " + data.email];
+      if (data.company) lines.push("Empresa: " + data.company);
+      lines.push("Tema: " + data.topic, "", data.message);
       window.location.href = "mailto:contacto@danebo.ai?subject=" + encodeURIComponent("Consulta desde danebo.ai") +
         "&body=" + encodeURIComponent(lines.join("\r\n"));
-      document.getElementById("form-note").textContent = "Se abrirá tu correo para enviar el mensaje. Si no se abre, escríbenos a contacto@danebo.ai.";
+      note.textContent = "Se abrirá tu correo para enviar el mensaje. Si no se abre, escríbenos a contacto@danebo.ai.";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = Object.fromEntries(new FormData(form));
+      var button = form.querySelector("button");
+      button.disabled = true;
+      note.textContent = "Enviando…";
+      fetch(contactUrl, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        form.reset();
+        note.textContent = "Recibimos tu consulta. Te responderemos por correo.";
+      }).catch(function () {
+        openMail(data);
+      }).finally(function () {
+        button.disabled = false;
+      });
     });
   </script>
 </body>

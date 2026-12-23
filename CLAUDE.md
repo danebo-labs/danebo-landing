@@ -6,6 +6,7 @@ Sitio estático bilingüe de danebo.ai (Danebo Labs). HTML, CSS y JS planos: sin
 - Activos: `logo.png` y `logos/`. `bin/publish` solo sube `index.html`, `en/index.html`, `robots.txt`, `sitemap.xml`, `logo.png` y `logos/*`; un archivo nuevo fuera de esas rutas requiere editar el script.
 - Preview: abrir `index.html` en el navegador.
 - Publicar: `bin/publish --dry-run` primero y revisar la lista; luego `bin/publish` (sube a S3 e invalida CloudFront). Necesita credenciales AWS. Nunca borra archivos del bucket.
+- Formulario: la página envía a API Gateway `danebo-landing-contact` (us-east-1, `POST /contacto`, 1 solicitud por segundo), que llama a la Lambda del mismo nombre y manda el correo con SES a contacto@danebo.ai. El código de la Lambda está en `contact/index.mjs`; `bin/publish` no lo sube, se actualiza con `aws lambda update-function-code`. Si el envío falla, la página abre el correo del visitante.
 - `reference/` está en `.gitignore` (capturas y referencias de terceros): no se commitea ni se copia a `index.html`.
 
 ## Contenido

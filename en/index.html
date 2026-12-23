@@ -391,6 +391,9 @@
       color: var(--ink);
     }
     input:focus, textarea:focus { outline: 2px solid #bcd4f2; border-color: var(--blue); }
+    .trap { position: absolute; left: -9999px; }
+    button:disabled { opacity: 0.6; cursor: default; }
+    .form-privacy { margin: 0.9rem 0 0; color: #7a8798; font-size: 0.82rem; }
     .form-note { min-height: 1.4rem; margin: 0.9rem 0 0; color: #557aa9; font-size: 0.92rem; }
 
     footer { padding: 2.4rem 0 2.8rem; }
@@ -820,6 +823,7 @@
         <p class="lead"><a href="mailto:contacto@danebo.ai">contacto@danebo.ai</a></p>
       </div>
       <form id="consulta">
+        <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
         <div class="fields fields-2">
           <label>Name<input required name="name" autocomplete="name"></label>
           <label>Email<input required type="email" name="email" autocomplete="email"></label>
@@ -830,6 +834,7 @@
           <label>What do you need to solve?<textarea required name="message" rows="5"></textarea></label>
         </div>
         <button class="btn btn-navy" style="margin-top:1.3rem" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form-privacy">We use your details only to reply to your message.</p>
         <p class="form-note" role="status" id="form-note"></p>
       </form>
     </div>
@@ -1053,15 +1058,39 @@
       playDemo();
     }
 
-    document.getElementById("consulta").addEventListener("submit", function (event) {
-      event.preventDefault();
-      var data = new FormData(event.target);
-      var lines = ["Name: " + data.get("name"), "Email: " + data.get("email")];
-      if (data.get("company")) lines.push("Company: " + data.get("company"));
-      lines.push("Topic: " + data.get("topic"), "", data.get("message"));
+    // Address of the contact function. If sending fails, the visitor's email app opens.
+    var contactUrl = "https://97k1je77ra.execute-api.us-east-1.amazonaws.com/contacto";
+    var form = document.getElementById("consulta");
+    var note = document.getElementById("form-note");
+
+    function openMail(data) {
+      var lines = ["Name: " + data.name, "Email: " + data.email];
+      if (data.company) lines.push("Company: " + data.company);
+      lines.push("Topic: " + data.topic, "", data.message);
       window.location.href = "mailto:contacto@danebo.ai?subject=" + encodeURIComponent("Inquiry from danebo.ai") +
         "&body=" + encodeURIComponent(lines.join("\r\n"));
-      document.getElementById("form-note").textContent = "Your email app will open to send the message. If it doesn't, write to us at contacto@danebo.ai.";
+      note.textContent = "Your email app will open to send the message. If it doesn't, write to us at contacto@danebo.ai.";
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = Object.fromEntries(new FormData(form));
+      var button = form.querySelector("button");
+      button.disabled = true;
+      note.textContent = "Sending…";
+      fetch(contactUrl, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (response) {
+        if (!response.ok) throw new Error(response.status);
+        form.reset();
+        note.textContent = "We received your message. We will reply by email.";
+      }).catch(function () {
+        openMail(data);
+      }).finally(function () {
+        button.disabled = false;
+      });
     });
   </script>
 </body>
