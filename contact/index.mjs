@@ -15,6 +15,10 @@ function text(value) {
     return typeof value === 'string' ? value.trim() : '';
 }
 
+function line(value) {
+    return text(value).replace(/\s+/g, ' ');
+}
+
 export const handler = async (event, context) => {
     if (event.requestContext?.http?.method !== 'POST') {
         return reply(405, { error: 'method_not_allowed' });
@@ -35,11 +39,11 @@ export const handler = async (event, context) => {
         return reply(400, { error: 'invalid_json' });
     }
 
-    const name = text(data?.name);
+    const name = line(data?.name);
     const email = text(data?.email);
-    const company = text(data?.company);
+    const company = line(data?.company);
     const message = text(data?.message);
-    const topic = text(data?.topic).replace(/\s+/g, ' ');
+    const topic = line(data?.topic);
 
     // Hidden field: people never see it, so a value means a bot. Answer as usual and send nothing.
     if (text(data?.website)) {
@@ -52,6 +56,9 @@ export const handler = async (event, context) => {
         return reply(400, { error: 'invalid_fields' });
     }
 
+    // Name and company in the subject keep Gmail from grouping different people in one conversation.
+    const subject = `Consulta de ${name}${company ? ` (${company})` : ''}: ${topic || 'danebo.ai'}`;
+
     try {
         await ses.send(new SendEmailCommand({
             FromEmailAddress: 'formularios@danebo.ai',
@@ -60,7 +67,7 @@ export const handler = async (event, context) => {
             Content: {
                 Simple: {
                     Subject: {
-                        Data: topic ? `Consulta desde danebo.ai: ${topic}` : 'Consulta desde danebo.ai',
+                        Data: subject,
                         Charset: 'UTF-8'
                     },
                     Body: {
