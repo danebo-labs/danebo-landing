@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://danebo.ai/sitemap.xml

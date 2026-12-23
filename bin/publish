@@ -24,6 +24,8 @@ sync() {
 # Pages revalidate quickly; images can be cached for a day.
 sync --include 'index.html' --include 'en/index.html' \
   --cache-control 'public, max-age=300' --content-type 'text/html; charset=utf-8'
+sync --include 'robots.txt' --include 'sitemap.xml' \
+  --cache-control 'public, max-age=300'
 sync --include 'logo.png' --include 'logos/*' \
   --cache-control 'public, max-age=86400'
 
@@ -42,5 +44,6 @@ fi
 
 aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" \
   --paths '/' '/index.html' '/en/' '/en/index.html' '/logo.png' '/logos/*' \
+  '/robots.txt' '/sitemap.xml' \
   --query 'Invalidation.Status' --output text
 echo "Published to s3://$BUCKET and invalidated CloudFront for $DOMAIN."
